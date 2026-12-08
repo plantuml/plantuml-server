@@ -8,7 +8,7 @@ RUN mvn --batch-mode --define java.net.useSystemProxies=true package
 
 ########################################################################################
 
-FROM jetty:12.1.6-jdk21-alpine-eclipse-temurin
+FROM jetty:12.1.15-jdk21-alpine-eclipse-temurin
 
 RUN java -jar "$JETTY_HOME/start.jar" --add-modules=ee11-deploy,ee11-annotations,ee11-jsp,ee11-jstl
 
@@ -19,7 +19,8 @@ RUN echo "jetty.httpConfig.uriCompliance=DEFAULT,AMBIGUOUS_EMPTY_SEGMENT" >> /va
 
 USER root
 
-RUN apk add --no-cache \
+RUN apk upgrade --no-cache && \
+    apk add --no-cache \
         curl \
         font-noto-cjk \
         libgd \
