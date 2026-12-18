@@ -77,13 +77,9 @@ RUN chgrp -R 0 $JETTY_BASE &&   chmod -R g=u $JETTY_BASE
 RUN chgrp -R 0 /tmp &&   chmod -R g=u /tmp
 USER jetty
 
-# Probe the context path derived from BASE_URL. The entrypoint sets
-# CONTEXT_PATH="/${BASE_URL#'/'}", but BASE_URL=ROOT is a sentinel for the
-# root context (served at /), not a literal path - so map ROOT to empty.
-HEALTHCHECK --interval=10s --timeout=10s --start-period=120s --retries=10 \
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=3 \
     CMD ["sh", "-c", \
-         "p=\"${BASE_URL:-ROOT}\"; p=\"${p#'/'}\"; [ \"$p\" = ROOT ] && p=; \
-          curl -sf \"http://localhost:8080/$p/\" >/dev/null"]
+         "p=\"${BASE_URL#/}\"; p=\"${p%/}\"; curl -sf \"http://localhost:8080/${p:+$p/}\" >/dev/null"]
 
 ENTRYPOINT ["/entrypoint.sh"]
 VOLUME ["/tmp/jetty"]
