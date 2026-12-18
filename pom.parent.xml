@@ -63,7 +63,7 @@
     <!-- main versions -->
     <plantuml.version>1.2026.10</plantuml.version>
     <!-- Please keep the jetty version identical with the docker image -->
-    <jetty.version>12.1.6</jetty.version>
+    <jetty.version>12.1.15</jetty.version>
     <!--
       While changing the version, please update the versions in the following files as well:
       - src/main/webapp/components/app-head.jsp (script import)
