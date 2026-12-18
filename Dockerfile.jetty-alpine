@@ -74,5 +74,9 @@ RUN chgrp -R 0 /tmp && \
     chmod -R g=u /tmp
 USER jetty
 
+HEALTHCHECK --interval=30s --timeout=10s --start-period=120s --retries=3 \
+    CMD ["sh", "-c", \
+         "p=\"${BASE_URL#/}\"; p=\"${p%/}\"; curl -sf \"http://localhost:8080/${p:+$p/}\" >/dev/null"]
+
 ENTRYPOINT ["/entrypoint.sh"]
 VOLUME ["/tmp/jetty"]

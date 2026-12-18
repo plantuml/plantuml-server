@@ -112,7 +112,7 @@ You can set all  the following variables:
 
 * `BASE_URL`
   * PlantUML Base URL path
-  * Default value: `ROOT`
+  * Default value: empty (served at the root context `/`)
 * `PLANTUML_SECURITY_PROFILE`
   * Set PlantUML security profile. See [PlantUML security](https://plantuml.com/security).
   * If you need more access to e.g. other ports than 80 (http) and 443 (https) or even access to local files, please consider using one of the allowlist features:
