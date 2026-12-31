@@ -32,7 +32,7 @@
 ### `@start...` and `@end...`
 
 - `@start...` should always be the first command
-- `@end...` should alway be the last command
+- `@end...` should always be the last command
 - `@start...` should only exists once
 - `@end...` should only exists once
 - `@end...` should have the same type as `@start...`  

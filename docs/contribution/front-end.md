@@ -23,7 +23,7 @@ Feel free to create one!
 But until then the syntax highlighting form `apex` is used.
 IMHO it works quite well.
 
-All PlantUML language features are bundled into a seperate file `plantuml-language.min.js`.
+All PlantUML language features are bundled into a separate file `plantuml-language.min.js`.
 Therefore anything under `js/language` should be independent!
 
 ### Code Completion
